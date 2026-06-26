@@ -1,0 +1,243 @@
+/*
+    Bootstrap theme bridge for pgadmin.
+    The root project ships a Bootstrap-based admin theme; this file brings the
+    commonly used Bootstrap class names into pgadmin without importing files
+    from outside this React app.
+
+    Use examples:
+    <div className="card"><div className="card-body">...</div></div>
+    <button className="btn btn-primary">Save</button>
+    <span className="badge bg-success">Active</span>
+*/
+
+:root {
+    --bs-primary: var(--pg-primary, #76009f);
+    --bs-primary-rgb: 118, 0, 159;
+    --bs-secondary: #6c757d;
+    --bs-success: #059669;
+    --bs-info: #0ea5e9;
+    --bs-warning: #d97706;
+    --bs-danger: var(--pg-danger, #f72b50);
+    --bs-light: #f8f9fa;
+    --bs-dark: #21152a;
+    --bs-border-color: var(--pg-border, #e9e2ef);
+    --bs-body-bg: var(--pg-body, #f5f3f8);
+    --bs-body-color: var(--pg-ink, #21152a);
+}
+
+.container-fluid {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -0.75rem;
+    margin-left: -0.75rem;
+}
+
+.row > * {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--bs-body-color);
+    background-color: #fff;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.75rem 1.75rem rgba(33, 21, 42, 0.06);
+}
+
+.card-header,
+.card-footer {
+    padding: 1rem 1.25rem;
+    background-color: #fff;
+    border-color: var(--bs-border-color);
+}
+
+.card-header {
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.card-footer {
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.card-body {
+    flex: 1 1 auto;
+    padding: 1.25rem;
+}
+
+.card-title {
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    color: var(--bs-dark);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:disabled,
+.btn.disabled {
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--pg-primary-hover, #50006c);
+    border-color: var(--pg-primary-hover, #50006c);
+}
+
+.btn-success {
+    color: #fff;
+    background-color: var(--bs-success);
+    border-color: var(--bs-success);
+}
+
+.btn-warning {
+    color: #fff;
+    background-color: var(--bs-warning);
+    border-color: var(--bs-warning);
+}
+
+.btn-danger {
+    color: #fff;
+    background-color: var(--bs-danger);
+    border-color: var(--bs-danger);
+}
+
+.btn-outline-primary {
+    color: var(--bs-primary);
+    background-color: transparent;
+    border-color: var(--bs-primary);
+}
+
+.btn-outline-primary:hover {
+    color: #fff;
+    background-color: var(--bs-primary);
+}
+
+.form-label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.form-control,
+.form-select {
+    display: block;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+    color: var(--bs-body-color);
+    background-color: #fff;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: var(--bs-body-color);
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.table thead th {
+    font-weight: 800;
+    color: #475569;
+    background-color: #f8fafc;
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+    background-color: #f8fafc;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.bg-primary {
+    color: #fff;
+    background-color: var(--bs-primary) !important;
+}
+
+.bg-success {
+    color: #fff;
+    background-color: var(--bs-success) !important;
+}
+
+.bg-warning {
+    color: #fff;
+    background-color: var(--bs-warning) !important;
+}
+
+.bg-danger {
+    color: #fff;
+    background-color: var(--bs-danger) !important;
+}
+
+.text-primary {
+    color: var(--bs-primary) !important;
+}
+
+.text-success {
+    color: var(--bs-success) !important;
+}
+
+.text-warning {
+    color: var(--bs-warning) !important;
+}
+
+.text-danger {
+    color: var(--bs-danger) !important;
+}
