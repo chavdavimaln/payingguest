@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import Draggable from "react-draggable";
 import { isOccupied } from "../../Utils/allocationHelper";
 import tableReal from "../../Assets/rooms/table-real.png";
+const SELECTED_BORDER = "#ef4444";
 const TableItem = ({ item, onDrag, selected, onSelect, roomId, scale = 1 }) => {
     const nodeRef = useRef(null);
     const occupied =
@@ -16,13 +17,13 @@ const TableItem = ({ item, onDrag, selected, onSelect, roomId, scale = 1 }) => {
               backgroundColor: "rgba(16, 185, 129, 0.18)",
               border: "2px solid #059669",
               boxShadow: selected
-                  ? "inset 0 0 0 4px #facc15, 0 0 0 4px rgba(5, 150, 105, 0.2)"
+                  ? `inset 0 0 0 4px ${SELECTED_BORDER}, 0 0 0 4px rgba(5, 150, 105, 0.2)`
                   : "0 0 0 4px rgba(5, 150, 105, 0.2)",
           }
         : {
               backgroundColor: "#ffedd5",
               border: "1px solid #fed7aa",
-              boxShadow: selected ? "inset 0 0 0 4px #facc15" : "none",
+              boxShadow: selected ? `inset 0 0 0 4px ${SELECTED_BORDER}` : "none",
           };
 
     return (

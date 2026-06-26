@@ -1,7 +1,9 @@
 import React, { useRef } from "react";
 import Draggable from "react-draggable";
-import { DoorOpen } from "lucide-react";
 import doorHalfOpen from "../../Assets/rooms/door-half-open-cropped.png";
+
+const SHOW_DOOR_LABEL = false;
+const SELECTED_BORDER = "#ef4444";
 
 const DoorItem = ({ item, onDrag, selected, onSelect, scale = 1 }) => {
     const nodeRef = useRef(null);
@@ -32,7 +34,7 @@ const DoorItem = ({ item, onDrag, selected, onSelect, scale = 1 }) => {
                 ref={nodeRef}
                 onClick={onSelect}
                 title="Door"
-                className={`absolute cursor-move overflow-visible text-[10px] font-semibold text-[#4a2b0f] ${
+                className={`absolute cursor-move overflow-visible text-[10px] font-semibold text-white ${
                     selected ? "z-20" : ""
                 }`}
                 style={{
@@ -41,12 +43,15 @@ const DoorItem = ({ item, onDrag, selected, onSelect, scale = 1 }) => {
                 }}
             >
                 <div
-                    className="absolute left-1/2 top-1/2 flex items-center justify-center overflow-hidden rounded-none bg-[#d5a66a]"
+                    // Door visual: label is hidden now; flip SHOW_DOOR_LABEL to true if text is needed later.
+                    className="absolute left-1/2 top-1/2 flex items-center justify-center overflow-hidden rounded-none"
                     style={{
                         width: visualWidth,
                         height: visualHeight,
                         transform: `translate(-50%, -50%) rotate(${rotation}deg)`,
-                        boxShadow: selected ? "inset 0 0 0 4px #facc15" : "inset 0 -4px 0 #6f451c",
+                        backgroundColor: "#e2e2e2",
+                        border: "1px solid #e2e2e2",
+                        boxShadow: selected ? `inset 0 0 0 4px ${SELECTED_BORDER}` : "none",
                     }}
                 >
                     <img
@@ -55,10 +60,11 @@ const DoorItem = ({ item, onDrag, selected, onSelect, scale = 1 }) => {
                         className="absolute inset-0 h-full w-full object-fill opacity-80"
                         draggable="false"
                     />
-                    <span className="absolute inset-0 z-10 flex items-center justify-center gap-1 text-[9px] font-bold leading-none">
-                        <DoorOpen className="h-3 w-3" />
-                        Door
-                    </span>
+                    {SHOW_DOOR_LABEL && (
+                        <span className="absolute inset-0 z-10 flex items-center justify-center text-[9px] font-bold leading-none">
+                            Door
+                        </span>
+                    )}
                 </div>
             </div>
         </Draggable>
